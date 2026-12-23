@@ -1,5 +1,19 @@
 name: Reusable - Build Client
 on:
+  workflow_dispatch:
+    inputs:
+      version:
+        required: true
+        default: '1.4.2'
+      cef-version:
+        required: true
+        default: '158.0.3+g8c29be2+chromium-158.0.8127.18'
+      cef-arch:
+        required: true
+        default: 'windows32'
+      build-type:
+        required: true
+        default: 'Release'
   workflow_call:
     inputs:
       version: { required: true, type: string }
